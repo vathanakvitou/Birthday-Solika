@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Solika ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6e8,#fff5f8,#ffe4ec);
+overflow-x:hidden;
+text-align:center;
+min-height:100vh;
+}
+
+.container{
+padding:40px 20px;
+position:relative;
+z-index:2;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:4rem;
+color:#FFD700;
+text-shadow:0 0 20px rgba(255,215,0,0.8);
+}
+
+.name{
+font-family:'Great Vibes',cursive;
+font-size:5rem;
+color:#FF1493;
+text-shadow:
+0 0 10px #fff,
+0 0 20px #ff69b4,
+0 0 40px #ff1493;
+}
+
+
+.cake{
+font-size:90px;
+animation:bounce 2s infinite;
+}
+
+.message{
+font-family:'Poppins',sans-serif;
+color:#5D3A66;
+background:rgba(255,255,255,0.85);
+padding:30px;
+border-radius:30px;
+box-shadow:0 10px 30px rgba(255,105,180,0.25);
+line-height:2;
+font-size:18px;
+max-width:900px;
+margin:auto;
+}
+
+
+.flower{
+font-family:'Great Vibes',cursive;
+font-size:32px;
+color:#E91E63;
+margin-top:30px;
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:25px;
+animation:floatUp linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px) rotate(0deg);
+}
+100%{
+transform:translateY(120vh) rotate(360deg);
+}
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-15px);
+}
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px #ff66a3;
+}
+to{
+text-shadow:0 0 30px #ff0066;
+}
+}
+
+.footer{
+font-family:'Dancing Script', cursive;
+color:#E91E63;
+font-size:28px;
+}
+#game{
+margin-top:40px;
+}
+
+#gameArea{
+position:relative;
+width:100%;
+height:300px;
+background:rgba(255,255,255,0.3);
+border-radius:20px;
+overflow:hidden;
+}
+
+.gameHeart{
+position:absolute;
+font-size:35px;
+cursor:pointer;
+animation:drop 4s linear forwards;
+}
+
+@keyframes drop{
+from{top:-50px;}
+to{top:320px;}
+}
+</style>
+</head>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<body>
+
+<div class="container">
+
+<h1>🎉 Happy Birthday 🎉</h1>
+
+<div class="name">Solika ❤️</div>
+
+<div class="cake">🎂</div>
+
+<div class="message">
+
+<p>
+Happy Birthday, Solika! ❤️
+</p>
+
+<br>
+
+<p>
+On your birthday, I wish you endless joy, good health, success in everything you do, and all the love your heart can hold 🌷✨.
+May every dream you have come true, and may this new year of your life be filled with beautiful memories and wonderful surprises. ♥️🎊🎂
+</p>
+
+<br>
+
+<p>
+Today is a very special day because it celebrates the birth of someone who means so much to me.
+I feel truly lucky to have you in my life. Your kindness, smile, and the happiness you bring make every day brighter. ✨💕
+</p>
+
+<br>
+
+<p>
+
+No matter where life takes us, I will always cherish the moments we share together.
+I hope your day is as amazing and special as you are. 🎊🌸
+</p>
+
+<br>
+
+<p>
+Happy Birthday, Solika! 🎂🎉❤️
+Wishing you a year full of love, laughter, and happiness. ✨🥰💐🌺
+</p>
+
+</div>
+
+<div class="footer">
+❤️Forever wishing you happiness, Solika ❤️
+</div>
+
+</div>
+<div id="game">
+    <h2>🎮 Catch The Hearts ❤️</h2>
+    <p>Score: <span id="score">0</span></p>
+    <div id="gameArea"></div>
+</div>
+
+<script>
+
+// Flowers
+for(let i=0;i<30;i++){
+let flower=document.createElement("div");
+flower.className="flower";
+flower.innerHTML="🌸";
+flower.style.left=Math.random()*100+"vw";
+flower.style.animationDuration=(5+Math.random()*8)+"s";
+flower.style.opacity=Math.random();
+document.body.appendChild(flower);
+}
+
+// Hearts
+for(let i=0;i<25;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(4+Math.random()*6)+"s";
+heart.style.opacity=Math.random();
+document.body.appendChild(heart);
+}
+let score = 0;
+const gameArea = document.getElementById("gameArea");
+const scoreDisplay = document.getElementById("score");
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("gameHeart");
+    heart.innerHTML = "🌹";
+
+    heart.style.left = Math.random()*90 + "%";
+
+    heart.onclick = function(){
+        score++;
+        scoreDisplay.textContent = score;
+        heart.remove();
+
+        if(score === 20){
+            alert("🎉 Congratulations Solika! ❤️\nYou unlocked a special birthday message!\n\nYou are loved more than words can say. 🌹");
+        }
+    };
+
+    gameArea.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },4000);
+}
+
+setInterval(createHeart,1000);
+
+</script>
+
+</body>
+</html>
